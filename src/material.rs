@@ -3,7 +3,7 @@
 use crate::{
     Error, FrogCx,
     quad_gl::{FrogGl, GlPipeline},
-    texture::Texture2D,
+    texture::{FrogTextures, Texture2D},
     tobytes::ToBytes,
 };
 use miniquad::{PipelineParams, ShaderSource, UniformDesc};
@@ -36,9 +36,14 @@ impl Material {
         gl.set_uniform_array(self.pipeline.0, name, uniform);
     }
     /// Set a texture for this material. See [`Self::set_uniform`].
-    pub fn set_texture(&self, fc: &mut crate::FrogCx, name: &str, texture: Texture2D) {
-        fc.gl
-            .set_texture(&fc.textures, self.pipeline.0, name, texture);
+    pub fn set_texture(
+        &self,
+        gl: &mut FrogGl,
+        textures: &FrogTextures,
+        name: &str,
+        texture: Texture2D,
+    ) {
+        gl.set_texture(textures, self.pipeline.0, name, texture);
     }
 }
 
