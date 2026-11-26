@@ -183,28 +183,12 @@ impl Image {
 
     /// Returns this image's data as a slice of 4-byte arrays.
     pub fn get_image_data(&self) -> &[[u8; 4]] {
-        use std::slice;
-        assert!(self.width as usize * self.height as usize * 4 == self.bytes.len());
-
-        unsafe {
-            slice::from_raw_parts(
-                self.bytes.as_ptr() as *const [u8; 4],
-                self.width as usize * self.height as usize,
-            )
-        }
+        self.bytes.as_chunks().0
     }
 
     /// Returns this image's data as a mutable slice of 4-byte arrays.
     pub fn get_image_data_mut(&mut self) -> &mut [[u8; 4]] {
-        use std::slice;
-        assert!(self.width as usize * self.height as usize * 4 == self.bytes.len());
-
-        unsafe {
-            slice::from_raw_parts_mut(
-                self.bytes.as_mut_ptr() as *mut [u8; 4],
-                self.width as usize * self.height as usize,
-            )
-        }
+        self.bytes.as_chunks_mut().0
     }
 
     /// Modifies a pixel [Color] in this image.
