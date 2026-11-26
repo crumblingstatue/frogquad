@@ -983,7 +983,7 @@ impl Emitter {
             }
 
             fc.backend.apply_pipeline(&self.post_processing_pipeline);
-            let (x, y, w, h) = fc.gl.get_viewport(fc);
+            let (x, y, w, h) = fc.get_viewport();
             fc.backend.apply_viewport(x, y, w, h);
 
             fc.backend.apply_bindings(&self.post_processing_bindings);

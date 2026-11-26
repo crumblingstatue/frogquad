@@ -842,12 +842,6 @@ impl FrogGl {
     pub(crate) fn viewport(&mut self, viewport: Option<(i32, i32, i32, i32)>) {
         self.state.viewport = viewport;
     }
-    /// Get the currently set viewport, or a default one
-    pub fn get_viewport(&self, fc: &FrogCx) -> (i32, i32, i32, i32) {
-        self.state
-            .viewport
-            .unwrap_or((0, 0, fc.screen_width() as _, fc.screen_height() as _))
-    }
     /// Push a model matrix
     pub fn push_model_matrix(&mut self, matrix: glam::Mat4) {
         self.state.model_stack.push(self.state.model() * matrix);
@@ -993,6 +987,18 @@ impl FrogGl {
             .textures_data
             .entry(name.to_owned())
             .or_insert(quad_texture) = quad_texture;
+    }
+}
+
+impl FrogCx {
+    /// Get the currently set viewport, or a default one
+    pub fn get_viewport(&self) -> (i32, i32, i32, i32) {
+        self.gl.state.viewport.unwrap_or((
+            0,
+            0,
+            self.screen_width() as _,
+            self.screen_height() as _,
+        ))
     }
 }
 
