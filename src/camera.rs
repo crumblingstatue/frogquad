@@ -8,7 +8,7 @@ use glam::{Mat4, Vec2, vec2, vec3};
 /// Defines a camera used for viewing what is being rendered
 pub trait Camera {
     /// The projection matrix of the camera
-    fn matrix(&self, fc: &mut FrogCx) -> Mat4;
+    fn matrix(&self) -> Mat4;
     /// Whether the camera is depth enabled
     fn depth_enabled(&self) -> bool;
     /// An optional render pass for the camera
@@ -76,7 +76,7 @@ impl Default for Camera2D {
 }
 
 impl Camera for Camera2D {
-    fn matrix(&self, _fc: &mut FrogCx) -> Mat4 {
+    fn matrix(&self) -> Mat4 {
         // gleaned from https://github.com/raysan5/raylib/blob/master/src/core.c#L1528
 
         // The camera in world-space is set by
@@ -140,7 +140,7 @@ impl Camera2D {
                 h: fc.screen_height(),
             });
 
-        let mat = self.matrix(fc);
+        let mat = self.matrix();
         let transform = mat.transform_point3(vec3(point.x, point.y, 0.));
 
         vec2(
@@ -172,7 +172,7 @@ impl Camera2D {
             (point.x - dims.x) / dims.w * 2. - 1.,
             1. - (point.y - dims.y) / dims.h * 2.,
         );
-        let inv_mat = self.matrix(fc).inverse();
+        let inv_mat = self.matrix().inverse();
         let transform = inv_mat.transform_point3(vec3(point.x, point.y, 0.));
 
         vec2(transform.x, transform.y)
@@ -190,7 +190,7 @@ impl FrogCx {
 
         self.gl.viewport(camera.viewport());
         self.gl.depth_test(camera.depth_enabled());
-        self.camera_matrix = Some(camera.matrix(self));
+        self.camera_matrix = Some(camera.matrix());
     }
 
     /// Reset default camera mode.
