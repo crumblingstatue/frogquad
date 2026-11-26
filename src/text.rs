@@ -249,7 +249,7 @@ impl FrogCx {
             miniquad::FilterMode::Linear,
         )));
 
-        let mut font = Font::load_from_bytes(atlas.clone(), bytes)?;
+        let mut font = Font::load_from_bytes(atlas, bytes)?;
 
         font.populate_font_cache(&Font::ascii_character_list(), 15);
 
