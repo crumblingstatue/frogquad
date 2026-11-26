@@ -1,9 +1,9 @@
 //! 2D shapes rendering.
 
-use crate::FrogCx;
 use crate::color::Color;
+use crate::{FrogCx, vertex::Vertex};
 
-use crate::quad_gl::{DrawMode, Vertex};
+use crate::quad_gl::DrawMode;
 use glam::{Mat4, Vec2, vec2, vec3, vec4};
 
 impl FrogCx {

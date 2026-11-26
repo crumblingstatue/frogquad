@@ -1,12 +1,13 @@
 //! Loading and rendering textures. Also render textures, per-pixel image manipulations.
 
+use crate::vertex::Vertex;
 use crate::{
     Error, FrogCx, color::Color, file::load_file, math::Rect, quad_gl::FrogGl,
     text::atlas::SpriteKey,
 };
 
+use crate::quad_gl::DrawMode;
 pub use crate::quad_gl::FilterMode;
-use crate::quad_gl::{DrawMode, Vertex};
 use glam::{Vec2, vec2};
 use miniquad::RenderingBackend;
 use slotmap::{TextureIdSlotMap, TextureSlotId};
