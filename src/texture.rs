@@ -808,24 +808,9 @@ impl Texture2D {
         );
     }
 
-    /// Returns the width of this texture.
-    pub fn width(&self, fc: &FrogCx) -> f32 {
-        let ctx = &fc.backend;
-        let (width, _) = ctx.texture_size(FrogCx::raw_miniquad_id(&fc.gl, &fc.textures, self));
-
-        width as f32
-    }
-
-    /// Returns the height of this texture.
-    pub fn height(&self, fc: &FrogCx) -> f32 {
-        let ctx = &fc.backend;
-        let (_, height) = ctx.texture_size(FrogCx::raw_miniquad_id(&fc.gl, &fc.textures, self));
-
-        height as f32
-    }
     /// Size of the texture
-    pub fn size(&self, fc: &mut FrogCx) -> Vec2 {
-        let ctx = &mut fc.backend;
+    pub fn size(&self, fc: &FrogCx) -> Vec2 {
+        let ctx = &fc.backend;
         let (width, height) = ctx.texture_size(FrogCx::raw_miniquad_id(&fc.gl, &fc.textures, self));
 
         vec2(width as f32, height as f32)

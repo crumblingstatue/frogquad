@@ -251,17 +251,13 @@ impl Map {
         let layer = &self.layers[layer];
         assert!(layer.image.is_some(), "No texture found.");
         let img_texture = layer.image.clone().unwrap();
-        let dest_width_frac = img_texture.width(fc)
-            / (self.raw_tiled_map.width * self.raw_tiled_map.tilewidth) as f32;
+        let tex_size = img_texture.size(fc);
+        let dest_width_frac =
+            tex_size.x / (self.raw_tiled_map.width * self.raw_tiled_map.tilewidth) as f32;
         let dest_height_frac =
-            img_texture.height(fc) / (self.raw_tiled_map.height * self.raw_tiled_map.height) as f32;
+            tex_size.y / (self.raw_tiled_map.height * self.raw_tiled_map.height) as f32;
 
-        let source = source.unwrap_or(Rect::new(
-            0.,
-            0.,
-            img_texture.width(fc),
-            img_texture.height(fc),
-        ));
+        let source = source.unwrap_or(Rect::new(0., 0., tex_size.x, tex_size.y));
         fc.draw_texture_ex(
             &img_texture,
             (layer.offsetx.unwrap() - source.x) / source.w * dest.w + dest.x,

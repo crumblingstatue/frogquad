@@ -55,14 +55,15 @@ impl frogquad::App for RustaceanMarkApp {
 
         for rustaceane in &mut self.rustaceanes {
             rustaceane.pos += rustaceane.speed;
+            let tex_size = self.rustacean_tex.size(fc);
 
-            if ((rustaceane.pos.x + self.rustacean_tex.width(fc) / 2.) > fc.screen_width())
-                || ((rustaceane.pos.x + self.rustacean_tex.width(fc) / 2.) < 0.)
+            if ((rustaceane.pos.x + tex_size.x / 2.) > fc.screen_width())
+                || ((rustaceane.pos.x + tex_size.x / 2.) < 0.)
             {
                 rustaceane.speed.x *= -1.;
             }
-            if ((rustaceane.pos.y + self.rustacean_tex.height(fc) / 2.) > fc.screen_height())
-                || ((rustaceane.pos.y + self.rustacean_tex.height(fc) / 2.) < 0.)
+            if ((rustaceane.pos.y + tex_size.y / 2.) > fc.screen_height())
+                || ((rustaceane.pos.y + tex_size.y / 2.) < 0.)
             {
                 rustaceane.speed.y *= -1.;
             }
