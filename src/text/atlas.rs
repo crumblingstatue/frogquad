@@ -118,7 +118,7 @@ impl Atlas {
     pub fn get_uv_rect(
         &self,
         key: SpriteKey,
-        ctx: &mut dyn miniquad::RenderingBackend,
+        ctx: &dyn miniquad::RenderingBackend,
     ) -> Option<Rect> {
         self.get(key).map(|sprite| {
             let (w, h) = ctx.texture_size(self.texture);
