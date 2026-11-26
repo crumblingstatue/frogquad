@@ -755,10 +755,10 @@ pub fn start<A: App + 'static>(
     config: impl Into<Config>,
     app_init: impl FnOnce(&mut FrogCx) -> A + 'static,
 ) {
-    let config = config.into();
+    let mut config = config.into();
     miniquad::start(config.miniquad_conf, move || {
         let mut fc = FrogCx::new(
-            config.update_on.as_ref().cloned().unwrap_or_default(),
+            config.update_on.take().unwrap_or_default(),
             config.default_filter_mode,
             config.draw_call_vertex_capacity,
             config.draw_call_index_capacity,
