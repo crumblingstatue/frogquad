@@ -45,21 +45,21 @@ impl FrogCx {
         miniquad::window::set_cursor_grab(grab);
     }
     /// Return mouse position in pixels.
-    pub fn mouse_position(&mut self) -> (f32, f32) {
+    pub fn mouse_position(&self) -> (f32, f32) {
         (
             self.mouse_position.x / miniquad::window::dpi_scale(),
             self.mouse_position.y / miniquad::window::dpi_scale(),
         )
     }
     /// Return mouse position in range [-1; 1].
-    pub fn mouse_position_local(&mut self) -> Vec2 {
+    pub fn mouse_position_local(&self) -> Vec2 {
         let (pixels_x, pixels_y) = self.mouse_position();
 
         convert_to_local(Vec2::new(pixels_x, pixels_y), self)
     }
 
     /// Returns the difference between the current mouse position and the mouse position on the previous frame.
-    pub fn mouse_delta_position(&mut self) -> Vec2 {
+    pub fn mouse_delta_position(&self) -> Vec2 {
         let current_position = self.mouse_position_local();
         let last_position = self.last_mouse_position.unwrap_or(current_position);
 
@@ -69,7 +69,7 @@ impl FrogCx {
 
     /// This is set to true by default, meaning touches will raise mouse events in addition to raising touch events.
     /// If set to false, touches won't affect mouse events.
-    pub fn is_simulating_mouse_with_touch(&mut self) -> bool {
+    pub fn is_simulating_mouse_with_touch(&self) -> bool {
         self.simulate_mouse_with_touch
     }
 
@@ -96,27 +96,27 @@ impl FrogCx {
     }
 
     /// The movement of the mouse wheel
-    pub fn mouse_wheel(&mut self) -> Vec2 {
+    pub fn mouse_wheel(&self) -> Vec2 {
         self.mouse_wheel
     }
 
     /// Detect if the key has been pressed once
-    pub fn is_key_pressed(&mut self, key_code: KeyCode) -> bool {
+    pub fn is_key_pressed(&self, key_code: KeyCode) -> bool {
         self.keys_pressed.contains(&key_code)
     }
 
     /// Detect if the key is being pressed
-    pub fn is_key_down(&mut self, key_code: KeyCode) -> bool {
+    pub fn is_key_down(&self, key_code: KeyCode) -> bool {
         self.keys_down.contains(&key_code)
     }
 
     /// Detect if the key has been released this frame
-    pub fn is_key_released(&mut self, key_code: KeyCode) -> bool {
+    pub fn is_key_released(&self, key_code: KeyCode) -> bool {
         self.keys_released.contains(&key_code)
     }
 
     /// Detect if any key is being pressed
-    pub fn is_any_key_down(&mut self) -> bool {
+    pub fn is_any_key_down(&self) -> bool {
         !self.keys_down.is_empty()
     }
 
@@ -127,7 +127,7 @@ impl FrogCx {
     }
 
     /// Return the last pressed key.
-    pub fn get_last_key_pressed(&mut self) -> Option<KeyCode> {
+    pub fn get_last_key_pressed(&self) -> Option<KeyCode> {
         // TODO: this will return a random key from keys_pressed HashMap instead of the last one, fix me later
         self.keys_pressed.iter().next().cloned()
     }
@@ -140,17 +140,17 @@ impl FrogCx {
     }
 
     /// Detect if the button is being pressed
-    pub fn is_mouse_button_down(&mut self, btn: MouseButton) -> bool {
+    pub fn is_mouse_button_down(&self, btn: MouseButton) -> bool {
         self.mouse_down.contains(&btn)
     }
 
     /// Detect if the button has been pressed once
-    pub fn is_mouse_button_pressed(&mut self, btn: MouseButton) -> bool {
+    pub fn is_mouse_button_pressed(&self, btn: MouseButton) -> bool {
         self.mouse_pressed.contains(&btn)
     }
 
     /// Detect if the button has been released this frame
-    pub fn is_mouse_button_released(&mut self, btn: MouseButton) -> bool {
+    pub fn is_mouse_button_released(&self, btn: MouseButton) -> bool {
         self.mouse_released.contains(&btn)
     }
     /// Prevents quit
@@ -159,7 +159,7 @@ impl FrogCx {
     }
 
     /// Detect if quit has been requested
-    pub fn is_quit_requested(&mut self) -> bool {
+    pub fn is_quit_requested(&self) -> bool {
         self.quit_requested
     }
 }
