@@ -1,6 +1,6 @@
 [package]
 name = "frogquad"
-version = "0.6.0"
+version = "0.7.0"
 authors = ["not-fl3 <not.fl3@gmail.com>", "crumblingstatue"]
 edition = "2024"
 description = """
