@@ -6,6 +6,7 @@ edition = "2024"
 description = """
 Simple and easy to use graphics library
 """
+repository = "https://github.com/crumblingstatue/frogquad"
 readme="README.md"
 license = "MIT OR Apache-2.0"
 
