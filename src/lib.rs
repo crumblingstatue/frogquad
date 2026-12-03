@@ -45,6 +45,7 @@
 
 use std::collections::{HashMap, HashSet, VecDeque};
 
+mod atlas;
 mod exec;
 mod quad_gl;
 mod tobytes;
@@ -56,6 +57,7 @@ pub mod input;
 pub mod material;
 pub mod math;
 mod shapes;
+#[cfg(feature = "text")]
 mod text;
 pub mod texture;
 mod time;
@@ -70,6 +72,7 @@ pub use conf::{Config, UpdateTrigger};
 pub use error::Error;
 pub use quad_gl::FrogGl;
 pub use shapes::DrawRectangleParams;
+#[cfg(feature = "text")]
 pub use text::{Font, TextParams};
 // Re-export glam library
 pub use glam;
@@ -121,6 +124,7 @@ pub struct FrogCx {
     snapshotter: MagicSnapshotter,
     camera_matrix: Option<Mat4>,
 
+    #[cfg(feature = "text")]
     fonts_storage: text::FontsStorage,
 
     pc_assets_folder: Option<String>,
@@ -261,6 +265,7 @@ impl FrogCx {
             ),
             snapshotter: MagicSnapshotter::new(&mut *ctx),
 
+            #[cfg(feature = "text")]
             fonts_storage: text::FontsStorage::new(&mut *ctx, &textures),
             texture_batcher: texture::Batcher::new(&mut *ctx, &textures),
 
@@ -377,10 +382,6 @@ impl FrogCx {
             matrix,
             &mut self.snapshotter,
         );
-    }
-    /// Get the currently set default font
-    pub fn default_font(&self) -> &Font {
-        &self.fonts_storage.default_font
     }
     /// Request that frogquad quit on the next frame
     pub fn request_quit(&mut self) {

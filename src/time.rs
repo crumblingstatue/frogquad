@@ -1,12 +1,13 @@
 //! Cross platform system time access and FPS counters.
 
-use crate::{FrogCx, color::Color};
+use crate::FrogCx;
 
 impl FrogCx {
     /// Draws the current FPS on the screen. For extra customization, please use `draw_text` instead.
+    #[cfg(feature = "text")]
     pub fn draw_fps(&mut self) {
         let fps = self.fps();
-        self.draw_text(format!("FPS: {fps}"), 0., 16., 32., Color::WHITE);
+        self.draw_text(format!("FPS: {fps}"), 0., 16., 32., crate::Color::WHITE);
     }
 
     /// Returns current FPS

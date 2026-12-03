@@ -12,7 +12,8 @@ license = "MIT OR Apache-2.0"
 [features]
 log-rs = ["log"]
 glam-serde = ["glam/serde"]
-default = []
+text = ["fontdue"]
+default = ["text"]
 
 [package.metadata.android]
 assets = "examples/"
@@ -27,7 +28,8 @@ all-features = true
 miniquad = { version = "=0.4.11", features = ["log-impl"] }
 glam = { version = "0.34.3", features = ["scalar-math"] }
 image = { version = "0.25.10", default-features = false, features = ["png", "tga"] }
-fontdue = "0.9"
+fontdue.version = "0.9"
+fontdue.optional = true
 log = { version = "0.4", optional = true }
 
 [dev-dependencies]

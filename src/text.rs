@@ -14,9 +14,8 @@ use glam::vec2;
 use miniquad::RenderingBackend;
 
 use std::sync::{Arc, Mutex};
-pub(crate) mod atlas;
 
-use atlas::{Atlas, SpriteKey};
+use crate::atlas::{Atlas, SpriteKey};
 
 #[derive(Debug, Clone)]
 pub(crate) struct CharacterInfo {
@@ -480,6 +479,10 @@ impl FrogCx {
         let font_size = screen_font_size as u16;
 
         (font_size, cam_h / scr_h, scr_h / scr_w * cam_w / cam_h)
+    }
+    /// Get the currently set default font
+    pub fn default_font(&self) -> &Font {
+        &self.fonts_storage.default_font
     }
 }
 

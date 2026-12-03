@@ -2,8 +2,7 @@
 
 use crate::vertex::Vertex;
 use crate::{
-    Error, FrogCx, color::Color, file::load_file, math::Rect, quad_gl::FrogGl,
-    text::atlas::SpriteKey,
+    Error, FrogCx, atlas::SpriteKey, color::Color, file::load_file, math::Rect, quad_gl::FrogGl,
 };
 
 use crate::quad_gl::DrawMode;
@@ -888,14 +887,14 @@ impl Texture2D {
 
 pub(crate) struct Batcher {
     unbatched: Vec<Texture2D>,
-    atlas: crate::text::atlas::Atlas,
+    atlas: crate::atlas::Atlas,
 }
 
 impl Batcher {
     pub fn new(rend: &mut dyn miniquad::RenderingBackend, tex_ctx: &FrogTextures) -> Batcher {
         Batcher {
             unbatched: vec![],
-            atlas: crate::text::atlas::Atlas::new(rend, tex_ctx, miniquad::FilterMode::Linear),
+            atlas: crate::atlas::Atlas::new(rend, tex_ctx, miniquad::FilterMode::Linear),
         }
     }
 

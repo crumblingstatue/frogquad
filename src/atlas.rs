@@ -14,6 +14,7 @@ pub struct Sprite {
 #[derive(Debug, Eq, PartialEq, Hash, Clone, Copy)]
 pub enum SpriteKey {
     Texture(miniquad::TextureId),
+    #[cfg(feature = "text")]
     Id(u64),
 }
 pub struct Atlas {
@@ -27,7 +28,7 @@ pub struct Atlas {
     pub dirty: bool,
 
     filter: miniquad::FilterMode,
-
+    #[cfg(feature = "text")]
     unique_id: u64,
     tex_cmd_send: TextureCmdSend,
 }
@@ -46,6 +47,7 @@ impl Atlas {
     // pixel gap between glyphs in the atlas
     const GAP: u16 = 2;
     // well..
+    #[cfg(feature = "text")]
     const UNIQUENESS_OFFSET: u64 = 100000;
 
     pub fn new(
@@ -70,11 +72,13 @@ impl Atlas {
             max_line_height: 0,
             sprites: HashMap::new(),
             filter,
+            #[cfg(feature = "text")]
             unique_id: Self::UNIQUENESS_OFFSET,
             tex_cmd_send: tex_ctx.cmd_send.clone(),
         }
     }
 
+    #[cfg(feature = "text")]
     pub fn new_unique_id(&mut self) -> SpriteKey {
         self.unique_id += 1;
 
